@@ -1,0 +1,23 @@
+[
+  {
+    "data": "2025-07-01",
+    "descricao": "Mercado",
+    "valor": -320.50,
+    "categoria": "Supermercado",
+    "metodo": "Cartão de Crédito"
+  },
+  {
+    "data": "2025-07-02",
+    "descricao": "Salário",
+    "valor": 10000.00,
+    "categoria": "Receita",
+    "metodo": "Transferência"
+  },
+  {
+    "data": "2025-07-05",
+    "descricao": "Aluguel",
+    "valor": -2100.00,
+    "categoria": "Moradia",
+    "metodo": "Pix"
+  }
+]
