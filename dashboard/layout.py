@@ -6,7 +6,15 @@ from core.analyzer import calcular_kpis, gasto_por_dia, por_categoria, maiores_g
 from core.categorizer import categorizar
 import plotly.express as px
 
+
+import json
+
 def create_layout():
+    # Lê o mês da fatura diretamente do JSON
+    with open(DATA_PATH, encoding="utf-8") as f:
+        fatura_json = json.load(f)
+    fatura_mes = fatura_json.get("fatura_mes", "")
+
     df = load_json_to_df(DATA_PATH)
     df["categoria"] = df["descricao"].apply(categorizar)
 
@@ -61,7 +69,7 @@ def create_layout():
     )
 
     return dbc.Container([
-        html.H1(f"Fatura de {kpis['mes']}", className="mb-4 mt-2"),
+        html.H1(f"Fatura de {fatura_mes}", className="mb-4 mt-2"),
         cards,
         dbc.Row([
             dbc.Col(dcc.Graph(figure=fig_dia), md=6),
