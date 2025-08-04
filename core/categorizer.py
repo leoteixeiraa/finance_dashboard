@@ -10,7 +10,8 @@ def categorizar(descricao):
         return "Estacionamento"
     elif "PADOCADAPRACA" in desc:
         return "Padaria"
-    elif "SUPERMERCADO" in desc or "MERCADO" in desc:
+    # Evita falso positivo para MERCADOCAR
+    elif ("SUPERMERCADO" in desc or ("MERCADO" in desc and "MERCADOCAR" not in desc)):
         return "Supermercado"
     elif "FARMACIA" in desc or "DROGASIL" in desc:
         return "Farmácia"

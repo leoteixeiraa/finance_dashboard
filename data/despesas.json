@@ -24,7 +24,7 @@
                             "data": "28/03",
                             "descricao": "VIAMAR",
                             "parcela": "04/05",
-                            "valor": 268.80
+                            "valor": 268.8
                         },
                         {
                             "data": "07/04",
@@ -36,7 +36,8 @@
                             "data": "26/04",
                             "descricao": "CAMISARIA FMW",
                             "parcela": "03/06",
-                            "valor": 234.16
+                            "valor": 234.16,
+                            "categoria": "Outros"
                         },
                         {
                             "data": "09/07",
@@ -49,51 +50,231 @@
                 {
                     "tipo": "despesa",
                     "itens": [
-                        { "data": "23/06", "descricao": "PADOCADAPRACA", "valor": 152.50 },
-                        { "data": "24/06", "descricao": "PADOCADAPRACA", "valor": 43.45 },
-                        { "data": "24/06", "descricao": "ESTACIONAMENTO GRAZI L", "valor": 25.00 },
-                        { "data": "25/06", "descricao": "EDEBROWNIE COMERCIO DE", "valor": 18.00 },
-                        { "data": "25/06", "descricao": "SUZANA MUNIZ MATOS 039", "valor": 17.00 },
-                        { "data": "25/06", "descricao": "CARNES LEBLON II", "valor": 81.32 },
-                        { "data": "26/06", "descricao": "HIROTA EXPRESS INTERLA", "valor": 19.98 },
-                        { "data": "26/06", "descricao": "PADOCADAPRACA", "valor": 13.54 },
-                        { "data": "27/06", "descricao": "IFD*BURN S BURGER GOUR", "valor": 84.98 },
-                        { "data": "28/06", "descricao": "VINHERIA NOVOS TEMPOS", "valor": 180.00 },
-                        { "data": "28/06", "descricao": "AVENIDAPARQUE", "valor": 12.00 },
-                        { "data": "28/06", "descricao": "CASARAO DO VINHO COMER", "valor": 118.60 },
-                        { "data": "29/06", "descricao": "SWIFT", "valor": 49.90 },
-                        { "data": "02/07", "descricao": "SL CAFES DO BRASIL PRO", "valor": 0.50 },
-                        { "data": "04/07", "descricao": "ACADEMIA AMS COMPANY", "valor": 40.00 },
-                        { "data": "05/07", "descricao": "IFD*MAGFEL ANCLAR COME", "valor": 54.78 },
-                        { "data": "07/07", "descricao": "SCP ESSENCIAL- JUL/25", "valor": 10.47 },
-                        { "data": "09/07", "descricao": "SP MARKET-ESTACIONAMEN", "valor": 27.00 },
-                        { "data": "11/07", "descricao": "KOP INTERLAGOS", "valor": 47.60 },
-                        { "data": "12/07", "descricao": "NICOLE LEMES GARDIN 49", "valor": 60.00 },
-                        { "data": "12/07", "descricao": "A J BASTOS OTICA", "valor": 40.00 },
-                        { "data": "13/07", "descricao": "APARECIDOSOARES", "valor": 16.00 },
-                        { "data": "14/07", "descricao": "CASABLANCA", "valor": 120.00 },
-                        { "data": "15/07", "descricao": "PEG PESE", "valor": 161.94 },
-                        { "data": "15/07", "descricao": "DROGASIL1085", "valor": 48.79 },
-                        { "data": "16/07", "descricao": "SABORES DA FAMILIA", "valor": 42.00 },
-                        { "data": "17/07", "descricao": "IFD*MARMITARIA SABORES", "valor": 38.91 },
-                        { "data": "17/07", "descricao": "IFD*IFOOD CLUB", "valor": 7.98 },
-                        { "data": "17/07", "descricao": "EXPRESSLIDER", "valor": 3.99 },
-                        { "data": "17/07", "descricao": "PADOCADAPRACA", "valor": 48.00 },
-                        { "data": "19/07", "descricao": "RAFAEL SOARES DE AZEVE", "valor": 38.00 },
-                        { "data": "19/07", "descricao": "COMERCIALVILLA", "valor": 70.00 },
-                        { "data": "19/07", "descricao": "CENTRALWASH", "valor": 25.00 },
-                        { "data": "20/07", "descricao": "AVENIDA BEER", "valor": 12.00 },
-                        { "data": "20/07", "descricao": "CASA PANE PADARIA", "valor": 34.92 },
-                        { "data": "20/07", "descricao": "CORUJA LANCHES", "valor": 39.50 },
-                        { "data": "20/07", "descricao": "KIFRANGO", "valor": 66.00 },
-                        { "data": "21/07", "descricao": "BERLINF*AUTO POSTO DUT", "valor": 70.00 },
-                        { "data": "21/07", "descricao": "ESQUINAMINEIRA", "valor": 82.00 },
-                        { "data": "21/07", "descricao": "PADOCADAPRACA", "valor": 20.18 },
-                        { "data": "22/07", "descricao": "N ICE CREMA", "valor": 24.03 },
-                        { "data": "22/07", "descricao": "CARNES LEBLON II", "valor": 50.86 },
-                        { "data": "22/07", "descricao": "MISTER MASSAS", "valor": 45.60 },
-                        { "data": "23/07", "descricao": "MDPSTHSHSP MARKET", "valor": 77.00 },
-                        { "data": "25/07", "descricao": "ANUIDADE DIFERENCIADA 03/12", "valor": 0.00 }
+                        {
+                            "data": "23/06",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 152.5
+                        },
+                        {
+                            "data": "24/06",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 43.45
+                        },
+                        {
+                            "data": "24/06",
+                            "descricao": "ESTACIONAMENTO GRAZI L",
+                            "valor": 25.0
+                        },
+                        {
+                            "data": "25/06",
+                            "descricao": "EDEBROWNIE COMERCIO DE",
+                            "valor": 18.0
+                        },
+                        {
+                            "data": "25/06",
+                            "descricao": "SUZANA MUNIZ MATOS 039",
+                            "valor": 17.0
+                        },
+                        {
+                            "data": "25/06",
+                            "descricao": "CARNES LEBLON II",
+                            "valor": 81.32
+                        },
+                        {
+                            "data": "26/06",
+                            "descricao": "HIROTA EXPRESS INTERLA",
+                            "valor": 19.98
+                        },
+                        {
+                            "data": "26/06",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 13.54
+                        },
+                        {
+                            "data": "27/06",
+                            "descricao": "IFD*BURN S BURGER GOUR",
+                            "valor": 84.98
+                        },
+                        {
+                            "data": "28/06",
+                            "descricao": "VINHERIA NOVOS TEMPOS",
+                            "valor": 180.0
+                        },
+                        {
+                            "data": "28/06",
+                            "descricao": "AVENIDAPARQUE",
+                            "valor": 12.0
+                        },
+                        {
+                            "data": "28/06",
+                            "descricao": "CASARAO DO VINHO COMER",
+                            "valor": 118.6
+                        },
+                        {
+                            "data": "29/06",
+                            "descricao": "SWIFT",
+                            "valor": 49.9
+                        },
+                        {
+                            "data": "02/07",
+                            "descricao": "SL CAFES DO BRASIL PRO",
+                            "valor": 0.5
+                        },
+                        {
+                            "data": "04/07",
+                            "descricao": "ACADEMIA AMS COMPANY",
+                            "valor": 40.0
+                        },
+                        {
+                            "data": "05/07",
+                            "descricao": "IFD*MAGFEL ANCLAR COME",
+                            "valor": 54.78
+                        },
+                        {
+                            "data": "07/07",
+                            "descricao": "SCP ESSENCIAL- JUL/25",
+                            "valor": 10.47
+                        },
+                        {
+                            "data": "09/07",
+                            "descricao": "SP MARKET-ESTACIONAMEN",
+                            "valor": 27.0
+                        },
+                        {
+                            "data": "11/07",
+                            "descricao": "KOP INTERLAGOS",
+                            "valor": 47.6
+                        },
+                        {
+                            "data": "12/07",
+                            "descricao": "NICOLE LEMES GARDIN 49",
+                            "valor": 60.0
+                        },
+                        {
+                            "data": "12/07",
+                            "descricao": "A J BASTOS OTICA",
+                            "valor": 40.0
+                        },
+                        {
+                            "data": "13/07",
+                            "descricao": "APARECIDOSOARES",
+                            "valor": 16.0
+                        },
+                        {
+                            "data": "14/07",
+                            "descricao": "CASABLANCA",
+                            "valor": 120.0
+                        },
+                        {
+                            "data": "15/07",
+                            "descricao": "PEG PESE",
+                            "valor": 161.94
+                        },
+                        {
+                            "data": "15/07",
+                            "descricao": "DROGASIL1085",
+                            "valor": 48.79
+                        },
+                        {
+                            "data": "16/07",
+                            "descricao": "SABORES DA FAMILIA",
+                            "valor": 42.0
+                        },
+                        {
+                            "data": "17/07",
+                            "descricao": "IFD*MARMITARIA SABORES",
+                            "valor": 38.91
+                        },
+                        {
+                            "data": "17/07",
+                            "descricao": "IFD*IFOOD CLUB",
+                            "valor": 7.98
+                        },
+                        {
+                            "data": "17/07",
+                            "descricao": "EXPRESSLIDER",
+                            "valor": 3.99
+                        },
+                        {
+                            "data": "17/07",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 48.0
+                        },
+                        {
+                            "data": "19/07",
+                            "descricao": "RAFAEL SOARES DE AZEVE",
+                            "valor": 38.0
+                        },
+                        {
+                            "data": "19/07",
+                            "descricao": "COMERCIALVILLA",
+                            "valor": 70.0
+                        },
+                        {
+                            "data": "19/07",
+                            "descricao": "CENTRALWASH",
+                            "valor": 25.0
+                        },
+                        {
+                            "data": "20/07",
+                            "descricao": "AVENIDA BEER",
+                            "valor": 12.0
+                        },
+                        {
+                            "data": "20/07",
+                            "descricao": "CASA PANE PADARIA",
+                            "valor": 34.92
+                        },
+                        {
+                            "data": "20/07",
+                            "descricao": "CORUJA LANCHES",
+                            "valor": 39.5
+                        },
+                        {
+                            "data": "20/07",
+                            "descricao": "KIFRANGO",
+                            "valor": 66.0
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "BERLINF*AUTO POSTO DUT",
+                            "valor": 70.0
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "ESQUINAMINEIRA",
+                            "valor": 82.0
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 20.18
+                        },
+                        {
+                            "data": "22/07",
+                            "descricao": "N ICE CREMA",
+                            "valor": 24.03
+                        },
+                        {
+                            "data": "22/07",
+                            "descricao": "CARNES LEBLON II",
+                            "valor": 50.86
+                        },
+                        {
+                            "data": "22/07",
+                            "descricao": "MISTER MASSAS",
+                            "valor": 45.6
+                        },
+                        {
+                            "data": "23/07",
+                            "descricao": "MDPSTHSHSP MARKET",
+                            "valor": 77.0
+                        },
+                        {
+                            "data": "25/07",
+                            "descricao": "ANUIDADE DIFERENCIADA 03/12",
+                            "valor": 0.0
+                        }
                     ]
                 }
             ],
@@ -106,52 +287,203 @@
                 {
                     "tipo": "parcelamento",
                     "itens": [
-                        { "data": "10/06", "descricao": "NESPRESSO", "parcela": "02/02", "valor": 288.75 },
-                        { "data": "11/06", "descricao": "SEPHORA STORE", "parcela": "02/03", "valor": 226.33 },
-                        { "data": "15/06", "descricao": "SHOPEE *HOMELAB", "parcela": "02/02", "valor": 75.19 }
+                        {
+                            "data": "10/06",
+                            "descricao": "NESPRESSO",
+                            "parcela": "02/02",
+                            "valor": 288.75
+                        },
+                        {
+                            "data": "11/06",
+                            "descricao": "SEPHORA STORE",
+                            "parcela": "02/03",
+                            "valor": 226.33
+                        },
+                        {
+                            "data": "15/06",
+                            "descricao": "SHOPEE *HOMELAB",
+                            "parcela": "02/02",
+                            "valor": 75.19
+                        }
                     ]
                 },
                 {
                     "tipo": "despesa",
                     "itens": [
-                        { "data": "23/06", "descricao": "UBER* TRIP", "valor": 5.37 },
-                        { "data": "24/06", "descricao": "ABASTEC*ABASTECE AI", "valor": 60.00 },
-                        { "data": "24/06", "descricao": "PADOCADAPRACA", "valor": 9.50 },
-                        { "data": "25/06", "descricao": "IFD*MARMITARIA SABORES", "valor": 23.48 },
-                        { "data": "25/06", "descricao": "SABORES DA FAMILIA", "valor": 37.80 },
-                        { "data": "26/06", "descricao": "2C ALIMENTACAO LTDA ME", "valor": 45.20 },
-                        { "data": "26/06", "descricao": "ABASTEC*ABASTECE AI", "valor": 205.51 },
-                        { "data": "26/06", "descricao": "SL CAFES DO BRASIL PRO", "valor": 0.50 },
-                        { "data": "27/06", "descricao": "TOTALPASS", "valor": 31.65 },
-                        { "data": "01/07", "descricao": "MERCADOPAGO *LOTERIAS", "valor": 22.68 },
-                        { "data": "01/07", "descricao": "AMAZON BR", "parcela": "2/2", "valor": 99.90 },
-                        { "data": "03/07", "descricao": "TOTALPASS", "valor": 189.90 },
-                        { "data": "03/07", "descricao": "OPENAI *CHATGPT SUBSCR", "valor": 115.56, "valor_usd": 20.00 },
-                        { "data": "03/07", "descricao": "AMAZONPRIMEBR", "valor": 19.90 },
-                        { "data": "04/07", "descricao": "GOOGLE YOUTUBEPREMIUM", "valor": 16.90 },
-                        { "data": "05/07", "descricao": "MP *LOTERIASONLINET0U", "valor": 24.00 },
-                        { "data": "06/07", "descricao": "UBER* TRIP", "valor": 25.46 },
-                        { "data": "07/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 13.34 },
-                        { "data": "07/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 6.67 },
-                        { "data": "10/07", "descricao": "MERCADOPAGO *LOTERIAS", "valor": 12.49 },
-                        { "data": "11/07", "descricao": "ABASTEC*ABASTECE AI", "valor": 227.61 },
-                        { "data": "12/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 6.67 },
-                        { "data": "12/07", "descricao": "RDSAUDE ONLINE", "parcela": "2/2", "valor": 43.80 },
-                        { "data": "13/07", "descricao": "DL *STARLINK BRAZIL", "parcela": "2/2", "valor": 235.52 },
-                        { "data": "13/07", "descricao": "VIVO EASY", "valor": 27.30 },
-                        { "data": "17/07", "descricao": "MERCADOPAGO *SHELLBOX", "valor": 87.22 },
-                        { "data": "18/07", "descricao": "IFD*IFOOD CLUB", "valor": 5.95 },
-                        { "data": "18/07", "descricao": "MERCADOPAGO *LOTERIAS", "valor": 11.34 },
-                        { "data": "19/07", "descricao": "DISNEY PLUS", "valor": 62.90 },
-                        { "data": "21/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 6.67 },
-                        { "data": "21/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 6.67 },
-                        { "data": "21/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 13.34 },
-                        { "data": "21/07", "descricao": "ESTAPAR*ZAD*SAO***PAUL", "valor": 6.67 }
+                        {
+                            "data": "23/06",
+                            "descricao": "UBER* TRIP",
+                            "valor": 5.37
+                        },
+                        {
+                            "data": "24/06",
+                            "descricao": "ABASTEC*ABASTECE AI",
+                            "valor": 60.0
+                        },
+                        {
+                            "data": "24/06",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 9.5
+                        },
+                        {
+                            "data": "25/06",
+                            "descricao": "IFD*MARMITARIA SABORES",
+                            "valor": 23.48
+                        },
+                        {
+                            "data": "25/06",
+                            "descricao": "SABORES DA FAMILIA",
+                            "valor": 37.8
+                        },
+                        {
+                            "data": "26/06",
+                            "descricao": "2C ALIMENTACAO LTDA ME",
+                            "valor": 45.2
+                        },
+                        {
+                            "data": "26/06",
+                            "descricao": "ABASTEC*ABASTECE AI",
+                            "valor": 205.51
+                        },
+                        {
+                            "data": "26/06",
+                            "descricao": "SL CAFES DO BRASIL PRO",
+                            "valor": 0.5
+                        },
+                        {
+                            "data": "27/06",
+                            "descricao": "TOTALPASS",
+                            "valor": 31.65
+                        },
+                        {
+                            "data": "01/07",
+                            "descricao": "MERCADOPAGO *LOTERIAS",
+                            "valor": 22.68
+                        },
+                        {
+                            "data": "01/07",
+                            "descricao": "AMAZON BR",
+                            "parcela": "2/2",
+                            "valor": 99.9
+                        },
+                        {
+                            "data": "03/07",
+                            "descricao": "TOTALPASS",
+                            "valor": 189.9
+                        },
+                        {
+                            "data": "03/07",
+                            "descricao": "OPENAI *CHATGPT SUBSCR",
+                            "valor": 115.56,
+                            "valor_usd": 20.0
+                        },
+                        {
+                            "data": "03/07",
+                            "descricao": "AMAZONPRIMEBR",
+                            "valor": 19.9
+                        },
+                        {
+                            "data": "04/07",
+                            "descricao": "GOOGLE YOUTUBEPREMIUM",
+                            "valor": 16.9
+                        },
+                        {
+                            "data": "05/07",
+                            "descricao": "MP *LOTERIASONLINET0U",
+                            "valor": 24.0
+                        },
+                        {
+                            "data": "06/07",
+                            "descricao": "UBER* TRIP",
+                            "valor": 25.46
+                        },
+                        {
+                            "data": "07/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 13.34
+                        },
+                        {
+                            "data": "07/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 6.67
+                        },
+                        {
+                            "data": "10/07",
+                            "descricao": "MERCADOPAGO *LOTERIAS",
+                            "valor": 12.49
+                        },
+                        {
+                            "data": "11/07",
+                            "descricao": "ABASTEC*ABASTECE AI",
+                            "valor": 227.61
+                        },
+                        {
+                            "data": "12/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 6.67
+                        },
+                        {
+                            "data": "12/07",
+                            "descricao": "RDSAUDE ONLINE",
+                            "parcela": "2/2",
+                            "valor": 43.8
+                        },
+                        {
+                            "data": "13/07",
+                            "descricao": "DL *STARLINK BRAZIL",
+                            "parcela": "2/2",
+                            "valor": 235.52
+                        },
+                        {
+                            "data": "13/07",
+                            "descricao": "VIVO EASY",
+                            "valor": 27.3
+                        },
+                        {
+                            "data": "17/07",
+                            "descricao": "MERCADOPAGO *SHELLBOX",
+                            "valor": 87.22
+                        },
+                        {
+                            "data": "18/07",
+                            "descricao": "IFD*IFOOD CLUB",
+                            "valor": 5.95
+                        },
+                        {
+                            "data": "18/07",
+                            "descricao": "MERCADOPAGO *LOTERIAS",
+                            "valor": 11.34
+                        },
+                        {
+                            "data": "19/07",
+                            "descricao": "DISNEY PLUS",
+                            "valor": 62.9
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 6.67
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 6.67
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 13.34
+                        },
+                        {
+                            "data": "21/07",
+                            "descricao": "ESTAPAR*ZAD*SAO***PAUL",
+                            "valor": 6.67
+                        }
                     ]
                 }
             ],
             "valor_total": 2301.65,
-            "valor_total_usd": 20.00,
+            "valor_total_usd": 20.0,
             "cotacao_dolar": 5.7779,
             "iof": 3.91
         },
@@ -162,7 +494,11 @@
                 {
                     "tipo": "despesa",
                     "itens": [
-                        { "data": "07/07", "descricao": "SCP ESSENCIAL- JUL/25", "valor": 10.47 }
+                        {
+                            "data": "07/07",
+                            "descricao": "SCP ESSENCIAL- JUL/25",
+                            "valor": 10.47
+                        }
                     ]
                 }
             ],
@@ -175,16 +511,37 @@
                 {
                     "tipo": "parcelamento",
                     "itens": [
-                        { "data": "02/05", "descricao": "CAMISARIA FMW", "parcela": "03/03", "valor": 137.45 }
+                        {
+                            "data": "02/05",
+                            "descricao": "CAMISARIA FMW",
+                            "parcela": "03/03",
+                            "valor": 137.45
+                        }
                     ]
                 },
                 {
                     "tipo": "despesa",
                     "itens": [
-                        { "data": "24/06", "descricao": "TENDA ATACADO S A", "valor": 21.90 },
-                        { "data": "24/06", "descricao": "TENDA ATACADO S A", "valor": 11.11 },
-                        { "data": "28/06", "descricao": "DIVINA CANTINA LTDA", "valor": 69.98 },
-                        { "data": "16/07", "descricao": "PADOCADAPRACA", "valor": 17.50 }
+                        {
+                            "data": "24/06",
+                            "descricao": "TENDA ATACADO S A",
+                            "valor": 21.9
+                        },
+                        {
+                            "data": "24/06",
+                            "descricao": "TENDA ATACADO S A",
+                            "valor": 11.11
+                        },
+                        {
+                            "data": "28/06",
+                            "descricao": "DIVINA CANTINA LTDA",
+                            "valor": 69.98
+                        },
+                        {
+                            "data": "16/07",
+                            "descricao": "PADOCADAPRACA",
+                            "valor": 17.5
+                        }
                     ]
                 }
             ],
@@ -194,9 +551,12 @@
     "resumo_fatura": {
         "saldo_anterior": 6882.26,
         "total_despesas_brasil": 6552.15,
-        "total_despesas_exterior": { "brl": 115.56, "usd": 20.00 },
+        "total_despesas_exterior": {
+            "brl": 115.56,
+            "usd": 20.0
+        },
         "total_pagamentos": 6882.26,
-        "total_creditos": 0.00,
+        "total_creditos": 0.0,
         "saldo_desta_fatura": 6667.71
     }
 }
