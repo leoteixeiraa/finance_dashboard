@@ -1,3 +1,10 @@
+def load_multiple_json_to_df(paths):
+    import pandas as pd
+    dfs = []
+    for path in paths:
+        df = load_json_to_df(path)
+        dfs.append(df)
+    return pd.concat(dfs, ignore_index=True)
 
 import pandas as pd
 import json
@@ -19,18 +26,9 @@ def load_json_to_df(path):
         numero = cartao.get("numero_mascarado", "")
         for lanc in cartao.get("lancamentos", []):
             tipo = lanc.get("tipo", "")
-            if tipo == "pagamento":
-                rows.append({
-                    "data": lanc.get("data"),
-                    "descricao": lanc.get("descricao"),
-                    "valor": lanc.get("valor"),
-                    "titular": titular,
-                    "cartao": numero,
-                    "tipo": tipo,
-                    "parcela": None
-                })
-            else:
-                for item in lanc.get("itens", []):
+            # Se houver 'itens', processa todos
+            if "itens" in lanc and isinstance(lanc["itens"], list):
+                for item in lanc["itens"]:
                     rows.append({
                         "data": item.get("data"),
                         "descricao": item.get("descricao"),
@@ -40,6 +38,17 @@ def load_json_to_df(path):
                         "tipo": tipo,
                         "parcela": item.get("parcela")
                     })
+            else:
+                # Caso não haja 'itens', processa o próprio lançamento
+                rows.append({
+                    "data": lanc.get("data"),
+                    "descricao": lanc.get("descricao"),
+                    "valor": lanc.get("valor"),
+                    "titular": titular,
+                    "cartao": numero,
+                    "tipo": tipo,
+                    "parcela": lanc.get("parcela")
+                })
     df = pd.DataFrame(rows)
 
     def parse_data(d):

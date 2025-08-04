@@ -1,22 +1,33 @@
+
 import dash_bootstrap_components as dbc
-from dash import html, dcc, dash_table
-from core.loader import load_json_to_df
-from config import DATA_PATH
+from dash import html, dcc, dash_table, Input, Output, State, callback
+from core.loader import load_multiple_json_to_df
+from config import DATA_PATHS
 from core.analyzer import calcular_kpis, gasto_por_dia, por_categoria, maiores_gastos
 from core.categorizer import categorizar
 import plotly.express as px
-
-
+import pandas as pd
 import json
 
 def create_layout():
-    # Lê o mês da fatura diretamente do JSON
-    with open(DATA_PATH, encoding="utf-8") as f:
-        fatura_json = json.load(f)
-    fatura_mes = fatura_json.get("fatura_mes", "")
+    # Lê todos os meses das faturas
+    faturas_mes = []
+    for path in DATA_PATHS:
+        with open(path, encoding="utf-8") as f:
+            fatura_json = json.load(f)
+            faturas_mes.append(fatura_json.get("fatura_mes", ""))
 
-    df = load_json_to_df(DATA_PATH)
-    df["categoria"] = df["descricao"].apply(categorizar)
+    # Adiciona coluna de origem para rastrear de qual arquivo veio cada linha
+    dfs = []
+    for path in DATA_PATHS:
+        df_temp = load_multiple_json_to_df([path])
+        df_temp["_origem_arquivo"] = path
+        dfs.append(df_temp)
+    df = pd.concat(dfs, ignore_index=True)
+    print("TITULARES CARREGADOS:", df["titular"].unique())
+    print("SHAPE DO DATAFRAME:", df.shape)
+    if "categoria" not in df.columns:
+        df["categoria"] = df["descricao"].apply(categorizar)
 
     # KPIs
     kpis = calcular_kpis(df)
@@ -60,21 +71,86 @@ def create_layout():
     fig_cat = px.pie(df_cat, names="categoria", values="valor", title="Gasto por Categoria")
 
     # Tabela de todas as transações
+    # Permite edição apenas da coluna Categoria
+    columns = []
+    for col in df.columns:
+        if col == "categoria":
+            columns.append({"name": col.capitalize(), "id": col, "editable": True, "hideable": True})
+        else:
+            columns.append({"name": col.capitalize(), "id": col, "hideable": True})
+
+    dropdown = dcc.Dropdown(
+        id="colunas-dropdown",
+        options=[{"label": col.capitalize(), "value": col} for col in df.columns if col != "categoria"],
+        multi=True,
+        placeholder="Selecione colunas para ocultar"
+    )
+
     table = dash_table.DataTable(
+        id="tabela-transacoes",
         data=df.to_dict('records'),
-        columns=[{"name": i.capitalize(), "id": i} for i in df.columns],
+        columns=columns,
+        editable=True,
         style_table={'overflowX': 'auto'},
-        style_cell={'textAlign': 'left'},
+        style_cell={
+            'textAlign': 'left',
+            'minWidth': '60px',
+            'width': 'auto',
+            'maxWidth': '300px',
+            'whiteSpace': 'normal',
+        },
+        style_data_conditional=[
+            {
+                'if': {'column_id': col},
+                'width': '80px'
+            } for col in df.columns if col in ['data', 'valor', 'parcela']
+        ] + [
+            {
+                'if': {'column_id': 'descricao'},
+                'width': '200px'
+            },
+            {
+                'if': {'column_id': 'categoria'},
+                'width': '120px'
+            },
+        ],
         page_size=20
     )
 
+    meses_str = ", ".join(sorted(set(faturas_mes)))
     return dbc.Container([
-        html.H1(f"Fatura de {fatura_mes}", className="mb-4 mt-2"),
+        html.H1(f"Fatura(s) de {meses_str}", className="mb-4 mt-2"),
         cards,
         dbc.Row([
             dbc.Col(dcc.Graph(figure=fig_dia), md=6),
             dbc.Col(dcc.Graph(figure=fig_cat), md=6),
         ], className="mb-4"),
         html.H3("Transações Detalhadas", className="mb-3"),
+        html.Div([
+            html.Label("Ocultar colunas:"),
+            dropdown
+        ], style={"marginBottom": 10, "maxWidth": 400}),
         table
     ], fluid=True)
+
+
+# O callback para ocultar/exibir colunas deve ser registrado no app.py, após a criação do app.
+# Copie o seguinte código para o seu app.py:
+#
+# from dash import Output, Input, State
+# @app.callback(
+#     Output("tabela-transacoes", "columns"),
+#     Input("colunas-dropdown", "value"),
+#     State("tabela-transacoes", "columns"),
+# )
+# def update_columns(hidden_cols, columns):
+#     if not hidden_cols:
+#         for col in columns:
+#             col["hidden"] = False
+#         return columns
+#     for col in columns:
+#         if col["id"] in hidden_cols:
+#             col["hidden"] = True
+#         else:
+#             col["hidden"] = False
+#     return columns
